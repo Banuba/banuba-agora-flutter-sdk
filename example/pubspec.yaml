@@ -6,7 +6,7 @@ description: Demonstrates how to use the agora_rtc_engine plugin.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 environment:
-  sdk: ">=2.19.0 <4.0.0"
+  sdk: ">=3.10.0 <4.0.0"
   flutter: ">=3.38.0"
 
 # Dependencies specify other packages that your package needs in order to work.
@@ -57,11 +57,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # Disable Swift Package Manager for the example app until we decide to abandon
-  # the use of CocoaPods.
-  # Lower version of Flutter do not recognize the `disable-swift-package-manager`
-  # flag.
-  # disable-swift-package-manager: true
+  # BanubaFiltersAgoraExtension shares Agora frameworks with the CocoaPods plugin.
+  config:
+    enable-swift-package-manager: false
 
   # To add assets to your application, add an assets section, like this:
   # assets:
