@@ -17,12 +17,16 @@
     // On low power mode, the system force keep the screen on for 30s only,
     // we keep the screen on to help internal testing.
     [application setIdleTimerDisabled: YES];
-    
-    FlutterViewController* controller = (FlutterViewController*) self.window.rootViewController;
+
+    return [super application:application didFinishLaunchingWithOptions:launchOptions];
+}
+
+- (void)didInitializeImplicitFlutterEngine:(NSObject<FlutterImplicitEngineBridge>*)engineBridge {
+    NSObject<FlutterBinaryMessenger>* messenger = engineBridge.applicationRegistrar.messenger;
 
     FlutterMethodChannel* screensharingIOSChannel = [FlutterMethodChannel
                                             methodChannelWithName:@"example_screensharing_ios"
-                                            binaryMessenger:controller.binaryMessenger];
+                                            binaryMessenger:messenger];
 
     [screensharingIOSChannel setMethodCallHandler:^(FlutterMethodCall* call, FlutterResult result) {
         if (@available(iOS 12.0, *)) {
@@ -47,7 +51,7 @@
     
     FlutterMethodChannel* sharedNativeHandleMethodChannel = [FlutterMethodChannel
                                             methodChannelWithName:@"agora_rtc_engine_example/shared_native_handle"
-                                            binaryMessenger:controller.binaryMessenger];
+                                            binaryMessenger:messenger];
 
     [sharedNativeHandleMethodChannel setMethodCallHandler:^(FlutterMethodCall* call, FlutterResult result) {
         if (!weakSelf) {
@@ -79,9 +83,7 @@
         result(FlutterMethodNotImplemented);
     }];
 
-  [GeneratedPluginRegistrant registerWithRegistry:self];
-  // Override point for customization after application launch.
-  return [super application:application didFinishLaunchingWithOptions:launchOptions];
+    [GeneratedPluginRegistrant registerWithRegistry:engineBridge.pluginRegistry];
 }
 
 @end
